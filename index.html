@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0f172a;
+      --border: #dbe3f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(219, 227, 240, 0.8);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      padding: 52px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .profile-card,
+    .section,
+    .structure-card,
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -80px;
+      top: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3vw, 3.35rem);
+      line-height: 1.08;
+      color: var(--accent);
+    }
+
+    .hero-card p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    .profile-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      color: var(--primary-dark);
+      font-size: 2rem;
+      font-weight: 800;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .profile-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    main {
+      padding-bottom: 48px;
+    }
+
+    .structure-wrap {
+      margin: 18px 0 28px;
+    }
+
+    .structure-card {
+      padding: 24px;
+    }
+
+    .structure-card h2 {
+      margin: 0 0 16px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .structure-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .structure-item {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff, #f8fbff);
+    }
+
+    .structure-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .section {
+      padding: 26px;
+      scroll-margin-top: 92px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-cover {
+      height: 150px;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff 55%, #ffffff);
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+
+    .card-text {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .about-grid,
+    .citizen-grid,
+    .docs-grid,
+    .works-grid,
+    .achievements-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+    }
+
+    .panel ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills span {
+      padding: 8px 12px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-year {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .footer {
+      padding: 0 0 42px;
+    }
+
+    .footer-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .footer-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 200;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(680px, 100%);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+      padding: 26px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: #f3f4f6;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .modal-content h3 {
+      margin: 0 0 10px;
+      color: var(--accent);
+    }
+
+    .modal-content p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .placeholder-box {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #f8fbff;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .about-grid,
+      .structure-grid,
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar-inner,
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .structure-grid,
+      .cards,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-card,
+      .profile-card,
+      .section,
+      .structure-card,
+      .footer-card {
+        padding: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand">Портфолио</a>
+      <nav class="nav" id="nav">
+        <a href="#cover">Титульный лист</a>
+        <a href="#about">О себе</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#works">Работы</a>
+        <a href="#documents">Документы</a>
+        <a href="#citizen">Я гражданин</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <div class="eyebrow">Электронное портфолио</div>
+        <h1>Моё портфолио</h1>
+        <p>
+          Сайт создан согласно структуре электронного портфолио: титульный лист, сведения о себе,
+          достижения, учебные и проектные работы, документы, а также раздел «Я гражданин».
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cover">Открыть портфолио</a>
+          <a class="btn btn-secondary" href="#structure">Структура</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div>
+          <div class="avatar">ФИО</div>
+          <h2 class="profile-name">Чубарков Матвей Викторович</h2>
+          <p class="profile-subtitle">Специальность: Информационные системы и программирование</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>3+</strong>
+            <span>достижений и наград</span>
+          </div>
+          <div class="stat">
+            <strong>3+</strong>
+            <span>учебных и проектных работ</span>
+          </div>
+          <div class="stat">
+            <strong>1</strong>
+            <span>документов и сертификатов</span>
+          </div>
+          <div class="stat">
+            <strong>1</strong>
+            <span>общественные активности</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section class="structure-wrap" id="structure">
+        <div class="structure-card">
+          <h2>Структура портфолио</h2>
+          <div class="structure-grid">
+            <div class="structure-item">
+              <strong>1. Титульный лист</strong>
+              Название министерства, колледжа, ФИО, специальность, группа, результаты обучения.
+            </div>
+            <div class="structure-item">
+              <strong>2. О себе</strong>
+              Краткая биография, знания, умения, опыт, личностные качества и профессиональные интересы.
+            </div>
+            <div class="structure-item">
+              <strong>3. Достижения</strong>
+              Дипломы, грамоты, сертификаты за олимпиады, конкурсы, конференции и соревнования.
+            </div>
+            <div class="structure-item">
+              <strong>4. Работы</strong>
+              Курсовые и проектные работы, отчёты по практике, исследования, рефераты, эссе, модели.
+            </div>
+            <div class="structure-item">
+              <strong>5. Документы</strong>
+              Свидетельства, сертификаты, характеристики и иные подтверждающие документы.
+            </div>
+            <div class="structure-item">
+              <strong>6. Я гражданин</strong>
+              Волонтёрство, участие в общественной жизни, социально значимые дела, благодарности.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="section" id="cover">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Титульный лист</h2>
+              <p class="section-subtitle">
+                Основная информация обо мне.
+              </p>
+            </div>
+            <span class="tag">Раздел 1</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel">
+              <h3>Основные сведения</h3>
+              <ul>
+                <li><strong>Министерство:</strong> Министерство образования и молодежной политики Свердловской области.</li>
+                <li><strong>Колледж:</strong> ГАПОУ СО "ЕКТС"</li>
+                <li><strong>ФИО:</strong> Чубарков Матвей Викторович</li>
+                <li><strong>Специальность:</strong> 09.02.07 Информационные системы и программирование</li>
+                <li><strong>Группа:</strong> ПР-41</li>
+                <li><strong>Период обучения:</strong> 2022–2026</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Результаты обучения</h3>
+              <div class="skills">
+                <span>ОК и ПК по ФГОС</span>
+                <span>Учебные достижения</span>
+                <span>Практические навыки</span>
+              </div>
+          </div>
+        </section>
+
+        <section class="section" id="about">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">О себе</h2>
+              <p class="section-subtitle">
+                Краткая биографическая справка, профессиональные интересы, знания, умения и личные качества.
+              </p>
+            </div>
+            <span class="tag">Раздел 2</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="panel">
+              <h3>Биография</h3>
+              <p>
+                Я студент, заинтересованный в разработке программного обеспечения, веб-технологиях и
+                проектной деятельности. Активно участвую в учебных конкурсах, создаю цифровые проекты,
+                развиваю навыки командной работы и стремлюсь к профессиональному росту.
+              </p>
+              <p>
+                В процессе обучения освоил основы алгоритмизации, баз данных, веб-разработки, проектирования
+                интерфейсов и подготовки технической документации.
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3>Ключевые навыки</h3>
+              <div class="skills">
+                <span>HTML / CSS / JavaScript</span>
+                <span>C#</span>
+                 <span>Lua</span>
+                <span>SQL</span>
+                <span>Подготовка презентаций</span>
+                <span>Публичные выступления</span>
+                <span>Проектная работа</span>
+                <span>Ответственность</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="achievements">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Достижения</h2>
+              <p class="section-subtitle">
+                Дипломы за призовые места и сертификаты участия в олимпиадах, конкурсах, конференциях,
+                чемпионатах, соревнованиях и фестивалях.
+              </p>
+            </div>
+            <span class="tag">Раздел 3</span>
+          </div>
+
+          <div class="cards achievements-grid">
+            <article class="card" data-title="Диплом 1 степени" data-text="Награда за победу в студенческой олимпиаде по программированию. Здесь можно разместить скан диплома, описание конкурса и полученный результат.">
+              <div class="card-cover">Диплом 3 степени</div>
+              <div class="card-body">
+                <h3 class="card-title">Олимпиада по математика</h3>
+                <p class="card-text">Победа в колледжной олимпиаде среди студентов 1 курса.</p>
+                <div class="meta">
+                  <span>2023</span>
+                  <span>Диплом</span>
+                  <span>3 место</span>
+                </div>
+                   <a href="third_place.pdf" target="_blank" class="pdf-link" download>📄 Открыть диплом (PDF)</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Сертификат участника" data-text="Сертификат участия в научно-практической конференции. Добавьте PDF, фото выступления и тезисы доклада.">
+              <div class="card-cover">Сертификат</div>
+              <div class="card-body">
+                <h3 class="card-title">Финансовый зачёт</h3>
+                <p class="card-text">Всероссийский онлайн-зачёт по финансовой грамотности.</p>
+                <div class="meta">
+                  <span>2024</span>
+                  <span>Сертификат</span>
+                  <span>Участие</span>
+                </div>
+                  <a href="zachet.pdf" target="_blank" class="pdf-link" download>📄 Открыть сертификат (PDF)</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Грамота за активность" data-text="Грамота за высокие результаты в образовательной и внеучебной деятельности. Подходит для фото награды или скана документа.">
+              <div class="card-cover">Сертификат</div>
+              <div class="card-body">
+                <h3 class="card-title">Цифровой диктант</h3>
+                <p class="card-text">Всероссийский онлайн-диктант по цифровой грамотности.</p>
+                <div class="meta">
+                  <span>Сертификат</span>
+                  <span>Участие</span>
+                  <span>2024</span>
+                </div>
+                 <a href="cifr.pdf" target="_blank" class="pdf-link" download>📄 Открыть сертификат (PDF)</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="works">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Работы</h2>
+              <p class="section-subtitle">
+                Курсовые и проектные работы, отчёты по практике, исследовательские материалы,
+                рефераты, эссе, модели, макеты, рисунки и другие результаты самостоятельной работы.
+              </p>
+            </div>
+            <span class="tag">Раздел 4</span>
+          </div>
+
+          <div class="cards works-grid">
+            <article class="card">
+              <div class="card-cover">Курсовой проект</div>
+              <div class="card-body">
+                <h3 class="card-title">Информационная система управления проектами</h3>
+                <p class="card-text">Десктопное приложение управления проектами для локальной сети.</p>
+                <div class="meta">
+                  <span>C#</span>
+                  <span>WPF</span>
+                  <span>SQL</span>
+                </div>
+               <a href="https://github.com/Taulur/ProjectManager" target="_blank">📂 Репозиторий проекта (GitHub)</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Отчёт по практике" data-text="В этом блоке можно разместить дневник практики, отчёт, характеристику и приложения с результатами выполненных задач.">
+              <div class="card-cover">Практика</div>
+              <div class="card-body">
+                <h3 class="card-title">Отчёт производственной практика</h3>
+                <p class="card-text">Описание выполненных задач, освоенных инструментов и полученных компетенций.</p>
+                <div class="meta">
+                  <span>Дневник</span>
+                  <span>Практика</span>
+                  <span>PDF</span>
+                  <span>Производственная</span>
+                </div>
+                     <a href="first_pract.pdf" target="_blank" class="pdf-link" download>📄 Открыть дневник-отчёт практики (PDF)</a>
+              </div>
+            </article>
+
+            <article class="card" data-title="Исследовательская работа" data-text="Подходит для размещения исследовательских и творческих работ, тезисов, презентаций и сопроводительных материалов.">
+              <div class="card-cover">Практика</div>
+              <div class="card-body">
+                <h3 class="card-title">Отчёт преддипломной практика</h3>
+                <p class="card-text">Описание выполненных задач, освоенных инструментов и полученных компетенций.</p>
+                <div class="meta">
+                    <span>Дневник</span>
+                  <span>Практика</span>
+                  <span>PDF</span>
+                  <span>Преддипломная</span>
+                </div>
+                <a href="second_pract.pdf" target="_blank" class="pdf-link" download>📄 Открыть дневник-отчёт практики (PDF)</a>
+                   </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="documents">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Документы</h2>
+              <p class="section-subtitle">
+                Сертификаты, свидетельства о дополнительном образовании, характеристики и иные документы.
+              </p>
+            </div>
+            <span class="tag">Раздел 5</span>
+          </div>
+
+          <div class="cards docs-grid">
+            <article class="card">
+              <div class="card-cover">Сертификат</div>
+              <div class="card-body">
+                <h3 class="card-title">Дополнительное образование</h3>
+                <p class="card-text">Дополнительная общеобразовательная программа - курс по веб-разработке на JavaScript.</p>
+                <div class="meta">
+                  <span>Скан</span>
+                  <span>PDF</span>
+                  <span>2024</span>
+                   <a href="javascript.pdf" target="_blank" class="pdf-link" download>📄 Открыть сертификат (PDF)</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="citizen">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Я гражданин</h2>
+              <p class="section-subtitle">
+                Грамоты, благодарности, участие в общественной жизни, гражданских, патриотических,
+                социальных и волонтёрских мероприятиях.
+              </p>
+            </div>
+            <span class="tag">Раздел 6</span>
+          </div>
+
+          <div class="citizen-grid">
+            <div class="panel">
+              
+              <h3>Общественная активность</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-year">2023</div>
+                  <div>
+                    <strong>Военно-спортивная подготовка</strong>
+                    Участие в социально значимом мероприятии, получение новых теоретических и практических знаний и опыта.
+                  </div>
+                </div>
+            </div>
+
+            <div class="cards">
+              <article class="card" data-title="Благодарственное письмо" data-text="Добавьте письмо за участие в общественной жизни, фото с мероприятия или скан документа.">
+                <div class="card-cover">Сертификат</div>
+                <div class="card-body">
+                  <h3 class="card-title">Военно-спортивная подготовка и патриотическое воспитание</h3>
+                  <p class="card-text">За прохождение обучения по дополнительной общеразвивающей программе</p>
+                  <div class="meta">
+                    <span>Военно-спортивная подготовка</span>
+                    <span>2023</span>
+                    <span>Сертификат</span>
+                  </div>
+                   <a href="sport.pdf" target="_blank" class="pdf-link" download>📄 Открыть сертификат (PDF)</a>
+                </div>
+              </article>
+
+           
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  
+
+  <script>
+    const links = document.querySelectorAll('.nav a');
+    const sections = document.querySelectorAll('main .section');
+
+    const activateLink = () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = window.scrollY;
+        const offset = section.offsetTop - 120;
+        const height = section.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      links.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    };
+
+    window.addEventListener('scroll', activateLink);
+    activateLink();
+
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title || 'Карточка портфолио';
+        modalText.textContent = card.dataset.text || 'Описание элемента портфолио.';
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
